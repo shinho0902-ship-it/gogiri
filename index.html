@@ -138,6 +138,16 @@
   .summary .pickrow{font-size:15px;font-weight:300;margin:6px 0}
   .summary .pickrow b{font-weight:700;color:#fff}
   .summary .empty{color:#b6a894;font-size:13.5px}
+  .kakao{
+    margin-top:20px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;cursor:pointer;font-family:inherit;letter-spacing:.01em;
+    font-size:14.5px;font-weight:700;color:#3c1e1e;
+    background:#fee500;border-radius:13px;padding:13px 16px;
+    box-shadow:0 12px 22px -12px rgba(254,229,0,.75);
+    transition:transform .15s ease;
+  }
+  .kakao:active{transform:scale(.98)}
+  .kakao svg{width:19px;height:19px;flex:none}
 
   /* ===== FOOTER ===== */
   footer{padding:30px 22px 46px;text-align:center;color:var(--ink-soft);font-size:12.5px;font-weight:300}
@@ -280,6 +290,10 @@
       <h4>오늘의 우리 코스 ✦</h4>
       <div class="pickrow">🍽️ 점심 · <b id="pick-lunch">아직 안 골랐어요</b></div>
       <div class="pickrow">☕ 카페 · <b id="pick-cafe">아직 안 골랐어요</b></div>
+      <button type="button" class="kakao" id="share-btn">
+        <svg viewBox="0 0 24 24" fill="#3c1e1e" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6-.2.7-.7 2.6-.8 3-.1.5.2.5.4.4.2-.1 2.6-1.8 3.7-2.5.6.1 1.3.2 2 .2 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg>
+        카카오톡으로 공유하기
+      </button>
     </div>
   </section>
 
@@ -305,6 +319,33 @@
       if(label) label.textContent = card.dataset.name;
     });
   });
+
+  // 카카오톡 공유 (선택한 코스 내용 담기)
+  var shareBtn = document.getElementById('share-btn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var lunchEl = document.querySelector('.card.pick[data-group="lunch"]');
+      var cafeEl  = document.querySelector('.card.pick[data-group="cafe"]');
+      if(!lunchEl && !cafeEl){ alert('먼저 점심이나 카페를 골라줘요 😊'); return; }
+      var lunch = lunchEl ? lunchEl.dataset.name : '아직 미정';
+      var cafe  = cafeEl  ? cafeEl.dataset.name  : '아직 미정';
+      var text = '우리 고기리 데이트 코스 ✦\n'
+               + '🍽️ 점심 · ' + lunch + '\n'
+               + '☕ 카페 · ' + cafe + '\n'
+               + '🗓️ 7월 12일(일) 오후 2시쯤 · 집 앞으로 데리러 갈게요';
+      var url = location.href;
+      if(navigator.share){
+        navigator.share({ title: '우리 고기리 데이트 코스 💛', text: text, url: url })
+          .catch(function(){ /* 사용자가 취소한 경우 무시 */ });
+      } else if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text + '\n' + url).then(function(){
+          alert('내용이 복사됐어요! 카카오톡에 붙여넣어 보내주세요 💛');
+        }).catch(function(){ alert(text + '\n' + url); });
+      } else {
+        alert(text + '\n' + url);
+      }
+    });
+  }
 
   // 스크롤 등장 애니메이션
   var io = new IntersectionObserver(function(entries){
