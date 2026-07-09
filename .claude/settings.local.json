@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "WebFetch(domain:naver.me)",
-      "WebFetch(domain:map.naver.com)",
-      "WebSearch"
-    ]
-  }
-}
