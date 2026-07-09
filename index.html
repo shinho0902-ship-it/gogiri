@@ -177,7 +177,7 @@
       <span class="sec-no">01</span>
       <span class="sec-title">점심 한 끼</span>
     </div>
-    <p class="sec-desc reveal">셋 중에 마음에 드는 곳을 골라줘요. 탭하면 선택돼요 👇</p>
+    <p class="sec-desc reveal">마음에 드는 곳을 골라줘요. 여러 개 골라도 돼요 👇</p>
 
     <div class="card reveal" data-group="lunch" data-name="불타는강남닭장">
       <div class="card-top">
@@ -307,16 +307,21 @@
     }
   }catch(e){ /* SDK 로드 실패 시 아래 fallback 사용 */ }
 
-  // 카드 선택 (그룹당 1개)
+  // 카드 선택 (여러 개 선택 가능, 다시 탭하면 해제)
+  function pickedNames(group){
+    return Array.prototype.map.call(
+      document.querySelectorAll('.card.pick[data-group="'+group+'"]'),
+      function(c){ return c.dataset.name; }
+    );
+  }
   document.querySelectorAll('.card').forEach(function(card){
     card.addEventListener('click', function(e){
       if(e.target.closest('a')) return; // 지도 링크는 통과
+      card.classList.toggle('pick');
       var group = card.dataset.group;
-      document.querySelectorAll('.card[data-group="'+group+'"]').forEach(function(c){
-        c.classList.toggle('pick', c===card);
-      });
+      var names = pickedNames(group);
       var label = document.getElementById('pick-'+group);
-      if(label) label.textContent = card.dataset.name;
+      if(label) label.textContent = names.length ? names.join(', ') : '아직 안 골랐어요';
     });
   });
 
@@ -324,11 +329,11 @@
   var shareBtn = document.getElementById('share-btn');
   if(shareBtn){
     shareBtn.addEventListener('click', function(){
-      var lunchEl = document.querySelector('.card.pick[data-group="lunch"]');
-      var cafeEl  = document.querySelector('.card.pick[data-group="cafe"]');
-      if(!lunchEl && !cafeEl){ alert('먼저 점심이나 카페를 골라줘요 😊'); return; }
-      var lunch = lunchEl ? lunchEl.dataset.name : '아직 미정';
-      var cafe  = cafeEl  ? cafeEl.dataset.name  : '아직 미정';
+      var lunchNames = pickedNames('lunch');
+      var cafeNames  = pickedNames('cafe');
+      if(!lunchNames.length && !cafeNames.length){ alert('먼저 점심이나 카페를 골라줘요 😊'); return; }
+      var lunch = lunchNames.length ? lunchNames.join(', ') : '아직 미정';
+      var cafe  = cafeNames.length  ? cafeNames.join(', ')  : '아직 미정';
       var text = '우리 고기리 데이트 코스 ✦\n'
                + '🍽️ 점심 · ' + lunch + '\n'
                + '☕ 카페 · ' + cafe + '\n'
