@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#1f1a17" />
+<title>용인 드라이브 데이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f2;
+    --ink:#2b2521;
+    --ink-soft:#6f665e;
+    --line:#e7ded2;
+    --card:#ffffff;
+    --accent:#b6693f;      /* 따뜻한 테라코타 */
+    --accent-deep:#8f4d2b;
+    --gold:#c9a15a;
+    --shadow:0 18px 40px -22px rgba(60,40,25,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:480px;margin:0 auto;position:relative}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:76px 28px 54px;
+    text-align:center;
+    color:#f7efe4;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #5c4433 0%, #2b1f18 55%, #1c140f 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 40% at 80% 20%, rgba(201,161,90,.22), transparent 60%),
+      radial-gradient(50% 40% at 15% 80%, rgba(182,105,63,.25), transparent 60%);
+    pointer-events:none;
+  }
+  .kicker{
+    position:relative;z-index:1;
+    font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold);font-weight:500;margin-bottom:18px;
+  }
+  .hero h1{
+    position:relative;z-index:1;
+    font-family:"Nanum Myeongjo",serif;font-weight:800;
+    font-size:39px;line-height:1.28;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .sub{
+    position:relative;z-index:1;
+    margin-top:20px;font-size:15px;font-weight:300;color:#e6d9c8;
+    max-width:300px;margin-left:auto;margin-right:auto;
+  }
+  .hero .date{
+    position:relative;z-index:1;display:inline-flex;gap:8px;align-items:center;
+    margin-top:26px;padding:9px 18px;border-radius:999px;
+    border:1px solid rgba(201,161,90,.4);font-size:13px;letter-spacing:.03em;color:#f0e6d6;
+  }
+
+  /* wave divider */
+  .wave{display:block;width:100%;margin-top:-1px;color:var(--bg)}
+
+  /* ===== SECTION ===== */
+  section{padding:14px 22px 8px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:26px 4px 6px}
+  .sec-no{
+    font-family:"Nanum Myeongjo",serif;font-size:15px;color:var(--accent);
+    font-weight:700;letter-spacing:.05em;
+  }
+  .sec-title{font-family:"Nanum Myeongjo",serif;font-size:23px;font-weight:800}
+  .sec-desc{margin:2px 4px 18px;font-size:13.5px;color:var(--ink-soft);font-weight:300}
+
+  /* ===== CARD ===== */
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:20px 20px 18px;margin-bottom:14px;
+    box-shadow:0 6px 18px -14px rgba(60,40,25,.4);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card[data-group]{cursor:pointer}
+  .card[data-group]:active{transform:scale(.985)}
+  .card.pick{
+    border-color:var(--accent);
+    box-shadow:var(--shadow);
+    background:linear-gradient(180deg,#fff 0%,#fff8f1 100%);
+  }
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .card h3{font-family:"Nanum Myeongjo",serif;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .tag{
+    flex:none;font-size:11px;font-weight:500;color:var(--accent-deep);
+    background:#f6e9dd;border-radius:999px;padding:4px 10px;letter-spacing:.02em;
+  }
+  .card p{margin-top:8px;font-size:13.5px;color:var(--ink-soft);font-weight:300}
+  .card-foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .naver{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    text-decoration:none;font-size:13.5px;font-weight:500;
+    color:#fff;background:#03c75a;border-radius:12px;padding:11px 12px;
+    box-shadow:0 8px 16px -10px rgba(3,199,90,.7);
+  }
+  .naver svg{width:15px;height:15px}
+  .choose{
+    flex:none;display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:500;color:var(--accent);
+    border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;
+    transition:.2s;
+  }
+  .card.pick .choose{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card.pick .choose .dot{background:#fff}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block;transition:.2s}
+
+  /* ===== SUMMARY ===== */
+  .summary{
+    margin:22px 4px 6px;padding:22px;border-radius:20px;text-align:center;
+    background:radial-gradient(120% 120% at 50% 0%, #3a2a20, #241a14);color:#f2e8db;
+  }
+  .summary h4{font-family:"Nanum Myeongjo",serif;font-size:17px;color:var(--gold);margin-bottom:14px}
+  .summary .pickrow{font-size:15px;font-weight:300;margin:6px 0}
+  .summary .pickrow b{font-weight:700;color:#fff}
+  .summary .empty{color:#b6a894;font-size:13.5px}
+  .kakao{
+    margin-top:20px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;cursor:pointer;font-family:inherit;letter-spacing:.01em;
+    font-size:14.5px;font-weight:700;color:#3c1e1e;
+    background:#fee500;border-radius:13px;padding:13px 16px;
+    box-shadow:0 12px 22px -12px rgba(254,229,0,.75);
+    transition:transform .15s ease;
+  }
+  .kakao:active{transform:scale(.98)}
+  .kakao svg{width:19px;height:19px;flex:none}
+
+  /* ===== FOOTER ===== */
+  footer{padding:30px 22px 46px;text-align:center;color:var(--ink-soft);font-size:12.5px;font-weight:300}
+  footer .heart{color:var(--accent);font-style:normal}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== SIDE MENU ===== */
+  .menu-btn{
+    position:fixed;top:16px;left:16px;z-index:60;
+    width:44px;height:44px;border-radius:14px;border:1px solid rgba(201,161,90,.35);
+    background:rgba(31,26,23,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    cursor:pointer;transition:transform .15s ease;
+  }
+  .menu-btn:active{transform:scale(.94)}
+  .menu-btn span{
+    display:block;width:18px;height:2px;border-radius:2px;background:#f0e6d6;
+    transition:.25s ease;
+  }
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  .drawer-dim{
+    position:fixed;inset:0;z-index:50;background:rgba(28,20,15,.5);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .drawer-dim.show{opacity:1;pointer-events:auto}
+
+  .drawer{
+    position:fixed;top:0;left:0;bottom:0;z-index:55;
+    width:min(78vw,300px);
+    background:linear-gradient(180deg,#2b1f18 0%,#1c140f 100%);
+    color:#f2e8db;
+    transform:translateX(-102%);
+    transition:transform .32s cubic-bezier(.2,.7,.2,1);
+    box-shadow:12px 0 40px -20px rgba(0,0,0,.6);
+    display:flex;flex-direction:column;
+    padding:76px 0 28px;
+  }
+  .drawer.show{transform:none}
+  .drawer .d-head{padding:0 24px 18px;border-bottom:1px solid rgba(201,161,90,.22)}
+  .drawer .d-kicker{font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .drawer .d-title{font-family:"Nanum Myeongjo",serif;font-size:21px;font-weight:800;margin-top:8px}
+  .drawer nav{flex:1;overflow-y:auto;padding:14px 14px}
+  .d-label{
+    padding:12px 12px 6px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:#a08d76;font-weight:500;
+  }
+  .d-item{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;border-radius:14px;margin-bottom:4px;
+    text-decoration:none;color:#e6d9c8;font-size:14.5px;font-weight:400;
+    transition:background .2s ease;
+  }
+  .d-item:active{background:rgba(201,161,90,.12)}
+  .d-item .d-emoji{flex:none;width:34px;height:34px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+    background:rgba(201,161,90,.14);border:1px solid rgba(201,161,90,.2);
+  }
+  .d-item .d-date{margin-left:auto;font-size:11px;color:#a08d76;font-weight:300;letter-spacing:.02em;white-space:nowrap;flex:none}
+  .d-item.active{
+    background:linear-gradient(135deg,rgba(182,105,63,.28),rgba(201,161,90,.16));
+    border:1px solid rgba(201,161,90,.35);color:#fff;font-weight:500;
+  }
+  .d-item.soon{opacity:.5;cursor:default}
+  .drawer .d-foot{padding:16px 24px 0;font-size:11.5px;color:#a08d76;font-weight:300;border-top:1px solid rgba(201,161,90,.15)}
+  .drawer .d-foot .heart{color:var(--accent);font-style:normal}
+</style>
+</head>
+<body>
+
+<button type="button" class="menu-btn" id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+<div class="drawer-dim" id="drawer-dim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head">
+    <div class="d-kicker">Our Date Archive</div>
+    <div class="d-title">우리의 데이트 ♥</div>
+  </div>
+  <nav>
+    <div class="d-label">데이트 코스</div>
+    <a class="d-item" href="index.html">
+      <span class="d-emoji">🏠</span>전체 목록
+    </a>
+    <!-- 새 데이트 코스를 추가하려면 아래 d-item을 복사해서 href만 바꿔주세요 -->
+    <a class="d-item" href="gogiri.html">
+      <span class="d-emoji">🌿</span>고기리 데이트
+      <span class="d-date">7월 12일</span>
+    </a>
+    <a class="d-item active" href="date-0725.html">
+      <span class="d-emoji">🚗</span>드라이브 데이트
+      <span class="d-date">7월 25일</span>
+    </a>
+    <span class="d-item soon">
+      <span class="d-emoji">✨</span>다음 데이트
+      <span class="d-date">준비 중</span>
+    </span>
+  </nav>
+  <div class="d-foot">어디든 너랑 가는 게 제일 좋아 <span class="heart">♥</span></div>
+</aside>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Yongin · Drive</div>
+    <h1>토요일엔<br /><em>드라이브</em> 데이트</h1>
+    <p class="sub">카페부터 드라이브인 영화까지,<br />하루 종일 같이 다니는 코스예요.</p>
+    <div class="date">🗓️ 7월 25일 (토) · 낮 12시</div>
+    <div class="date" style="margin-top:10px">🚗 12시에 집으로 데리러 갈게요</div>
+  </header>
+  <svg class="wave" viewBox="0 0 480 40" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0,40 L0,18 C120,38 360,0 480,20 L480,40 Z"></path>
+  </svg>
+
+  <!-- LUNCH & CAFE -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sec-no">01</span>
+      <span class="sec-title">점심 · 카페 한 번에</span>
+    </div>
+    <p class="sec-desc reveal">밥이랑 커피, 여기서 느긋하게 해결해요 ☕</p>
+
+    <div class="card reveal">
+      <div class="card-top">
+        <h3>노브133</h3><span class="tag">포곡읍 · 카페</span>
+      </div>
+      <p>경기 용인시 처인구 포곡읍 곡현로133번길 21. 점심 겸 커피까지 천천히 즐기고 출발해요.</p>
+      <div class="card-foot">
+        <a class="naver" href="https://naver.me/GzdlVLwu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.4 4 9.6c0 5.2 6.7 11.4 7 11.7.6.5 1.4.5 2 0 .3-.3 7-6.5 7-11.7C20 5.4 16.4 2 12 2Z" fill="#fff"/><circle cx="12" cy="9.6" r="2.6" fill="#03c75a"/></svg>
+          네이버 지도
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sec-no">02</span>
+      <span class="sec-title">오후엔 놀기</span>
+    </div>
+    <p class="sec-desc reveal">둘 중에 끌리는 걸 골라줘요 👇</p>
+
+    <div class="card reveal" data-group="play" data-name="삼성화재 모빌리티뮤지엄">
+      <div class="card-top">
+        <h3>삼성화재 모빌리티뮤지엄</h3><span class="tag">1안 · 박물관</span>
+      </div>
+      <p>클래식카부터 최신 모빌리티까지, 자동차 구경하면서 걷기 좋은 뮤지엄. 에버랜드 바로 옆이에요.</p>
+      <div class="card-foot">
+        <a class="naver" href="https://naver.me/Gjy1ki3j" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.4 4 9.6c0 5.2 6.7 11.4 7 11.7.6.5 1.4.5 2 0 .3-.3 7-6.5 7-11.7C20 5.4 16.4 2 12 2Z" fill="#fff"/><circle cx="12" cy="9.6" r="2.6" fill="#03c75a"/></svg>
+          네이버 지도
+        </a>
+        <span class="choose"><span class="dot"></span>선택</span>
+      </div>
+    </div>
+
+    <div class="card reveal" data-group="play" data-name="삼성스토어 용인시청">
+      <div class="card-top">
+        <h3>삼성스토어 용인시청</h3><span class="tag">2안 · 폴더블 구경</span>
+      </div>
+      <p>새로 나온 폴더블 폰 실물 구경하러 가요. 2층·3층 매장에서 이것저것 만져보기.</p>
+      <div class="card-foot">
+        <a class="naver" href="https://naver.me/FEgWWIRt" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.4 4 9.6c0 5.2 6.7 11.4 7 11.7.6.5 1.4.5 2 0 .3-.3 7-6.5 7-11.7C20 5.4 16.4 2 12 2Z" fill="#fff"/><circle cx="12" cy="9.6" r="2.6" fill="#03c75a"/></svg>
+          네이버 지도
+        </a>
+        <span class="choose"><span class="dot"></span>선택</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINNER -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sec-no">03</span>
+      <span class="sec-title">저녁밥</span>
+    </div>
+    <p class="sec-desc reveal">놀고 나면 배고프니까, 든든하게 🍲</p>
+
+    <div class="card reveal">
+      <div class="card-top">
+        <h3>윤호네솥뚜껑닭볶음탕</h3><span class="tag">닭볶음탕 · 든든</span>
+      </div>
+      <p>솥뚜껑에 보글보글 끓여 먹는 닭볶음탕. 포곡읍 마성로에 있어서 영화관 가는 길에 딱이에요.</p>
+      <div class="card-foot">
+        <a class="naver" href="https://naver.me/FG3w1kRp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.4 4 9.6c0 5.2 6.7 11.4 7 11.7.6.5 1.4.5 2 0 .3-.3 7-6.5 7-11.7C20 5.4 16.4 2 12 2Z" fill="#fff"/><circle cx="12" cy="9.6" r="2.6" fill="#03c75a"/></svg>
+          네이버 지도
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVIE -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sec-no">04</span>
+      <span class="sec-title">밤엔 드라이브인 영화</span>
+    </div>
+    <p class="sec-desc reveal">차 안에서 보는 영화 〈호프〉 · 20:30 시작 🎬</p>
+
+    <div class="card reveal">
+      <div class="card-top">
+        <h3>CGV 드라이브인 용인크랙사이드</h3><span class="tag">호프 · 20:30</span>
+      </div>
+      <p>하루의 마무리는 드라이브인 극장에서. 차에서 편하게 담요 덮고 영화 봐요.</p>
+      <div class="card-foot">
+        <a class="naver" href="https://naver.me/52ayqkS1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7.6 2 4 5.4 4 9.6c0 5.2 6.7 11.4 7 11.7.6.5 1.4.5 2 0 .3-.3 7-6.5 7-11.7C20 5.4 16.4 2 12 2Z" fill="#fff"/><circle cx="12" cy="9.6" r="2.6" fill="#03c75a"/></svg>
+          네이버 지도
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section>
+    <div class="summary reveal">
+      <h4>토요일의 우리 코스 ✦</h4>
+      <div class="pickrow">☕ 점심·카페 · <b>노브133</b></div>
+      <div class="pickrow">🎡 놀기 · <b id="pick-play">아직 안 골랐어요</b></div>
+      <div class="pickrow">🍲 저녁 · <b>윤호네솥뚜껑닭볶음탕</b></div>
+      <div class="pickrow">🎬 영화 · <b>호프 20:30 · CGV 드라이브인</b></div>
+      <button type="button" class="kakao" id="share-btn">
+        <svg viewBox="0 0 24 24" fill="#3c1e1e" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6-.2.7-.7 2.6-.8 3-.1.5.2.5.4.4.2-.1 2.6-1.8 3.7-2.5.6.1 1.3.2 2 .2 5.5 0 10-3.5 10-7.8S17.5 3 12 3Z"/></svg>
+        카카오톡으로 공유하기
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <div>어디든 너랑 가는 게 제일 좋아 <span class="heart">♥</span></div>
+  </footer>
+
+</div>
+
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+  // 카카오 SDK 초기화
+  try{
+    if(window.Kakao && !Kakao.isInitialized()){
+      Kakao.init('6f1d458b95a43dd7cdf72a1c435e0ea2');
+    }
+  }catch(e){ /* SDK 로드 실패 시 아래 fallback 사용 */ }
+
+  // 카드 선택 (여러 개 선택 가능, 다시 탭하면 해제)
+  function pickedNames(group){
+    return Array.prototype.map.call(
+      document.querySelectorAll('.card.pick[data-group="'+group+'"]'),
+      function(c){ return c.dataset.name; }
+    );
+  }
+  document.querySelectorAll('.card[data-group]').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(e.target.closest('a')) return; // 지도 링크는 통과
+      card.classList.toggle('pick');
+      var group = card.dataset.group;
+      var names = pickedNames(group);
+      var label = document.getElementById('pick-'+group);
+      if(label) label.textContent = names.length ? names.join(', ') : '아직 안 골랐어요';
+    });
+  });
+
+  // 카카오톡 공유 (선택한 코스 내용 담기)
+  var shareBtn = document.getElementById('share-btn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var playNames = pickedNames('play');
+      var play = playNames.length ? playNames.join(', ') : '아직 미정';
+      var text = '우리 용인 드라이브 데이트 코스 ✦\n'
+               + '🗓️ 7월 25일(토) 낮 12시 · 집으로 데리러 갈게요\n'
+               + '☕ 점심·카페 · 노브133\n'
+               + '🎡 놀기 · ' + play + '\n'
+               + '🍲 저녁 · 윤호네솥뚜껑닭볶음탕\n'
+               + '🎬 영화 · 호프 20:30 · CGV 드라이브인 용인크랙사이드';
+      var url = location.href;
+      if(window.Kakao && Kakao.isInitialized()){
+        Kakao.Share.sendDefault({
+          objectType: 'text',
+          text: text,
+          link: { mobileWebUrl: url, webUrl: url },
+          buttonTitle: '코스 보러가기'
+        });
+      } else if(navigator.share){
+        navigator.share({ title: '우리 용인 드라이브 데이트 코스 💛', text: text, url: url })
+          .catch(function(){ /* 사용자가 취소한 경우 무시 */ });
+      } else if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text + '\n' + url).then(function(){
+          alert('내용이 복사됐어요! 카카오톡에 붙여넣어 보내주세요 💛');
+        }).catch(function(){ alert(text + '\n' + url); });
+      } else {
+        alert(text + '\n' + url);
+      }
+    });
+  }
+
+  // 좌측 슬라이드 메뉴
+  var menuBtn = document.getElementById('menu-btn');
+  var drawer = document.getElementById('drawer');
+  var drawerDim = document.getElementById('drawer-dim');
+  function setMenu(open){
+    menuBtn.classList.toggle('open', open);
+    drawer.classList.toggle('show', open);
+    drawerDim.classList.toggle('show', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    drawer.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', function(){ setMenu(!drawer.classList.contains('show')); });
+  drawerDim.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+  drawer.querySelectorAll('a.d-item').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+
+  // 스크롤 등장 애니메이션
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
