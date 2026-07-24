@@ -155,9 +155,97 @@
 
   .reveal{opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
+
+  /* ===== SIDE MENU ===== */
+  .menu-btn{
+    position:fixed;top:16px;left:16px;z-index:60;
+    width:44px;height:44px;border-radius:14px;border:1px solid rgba(201,161,90,.35);
+    background:rgba(31,26,23,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    cursor:pointer;transition:transform .15s ease;
+  }
+  .menu-btn:active{transform:scale(.94)}
+  .menu-btn span{
+    display:block;width:18px;height:2px;border-radius:2px;background:#f0e6d6;
+    transition:.25s ease;
+  }
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  .drawer-dim{
+    position:fixed;inset:0;z-index:50;background:rgba(28,20,15,.5);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .drawer-dim.show{opacity:1;pointer-events:auto}
+
+  .drawer{
+    position:fixed;top:0;left:0;bottom:0;z-index:55;
+    width:min(78vw,300px);
+    background:linear-gradient(180deg,#2b1f18 0%,#1c140f 100%);
+    color:#f2e8db;
+    transform:translateX(-102%);
+    transition:transform .32s cubic-bezier(.2,.7,.2,1);
+    box-shadow:12px 0 40px -20px rgba(0,0,0,.6);
+    display:flex;flex-direction:column;
+    padding:76px 0 28px;
+  }
+  .drawer.show{transform:none}
+  .drawer .d-head{padding:0 24px 18px;border-bottom:1px solid rgba(201,161,90,.22)}
+  .drawer .d-kicker{font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .drawer .d-title{font-family:"Nanum Myeongjo",serif;font-size:21px;font-weight:800;margin-top:8px}
+  .drawer nav{flex:1;overflow-y:auto;padding:14px 14px}
+  .d-label{
+    padding:12px 12px 6px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:#a08d76;font-weight:500;
+  }
+  .d-item{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;border-radius:14px;margin-bottom:4px;
+    text-decoration:none;color:#e6d9c8;font-size:14.5px;font-weight:400;
+    transition:background .2s ease;
+  }
+  .d-item:active{background:rgba(201,161,90,.12)}
+  .d-item .d-emoji{flex:none;width:34px;height:34px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+    background:rgba(201,161,90,.14);border:1px solid rgba(201,161,90,.2);
+  }
+  .d-item .d-date{margin-left:auto;font-size:11px;color:#a08d76;font-weight:300;letter-spacing:.02em}
+  .d-item.active{
+    background:linear-gradient(135deg,rgba(182,105,63,.28),rgba(201,161,90,.16));
+    border:1px solid rgba(201,161,90,.35);color:#fff;font-weight:500;
+  }
+  .d-item.soon{opacity:.5;cursor:default}
+  .drawer .d-foot{padding:16px 24px 0;font-size:11.5px;color:#a08d76;font-weight:300;border-top:1px solid rgba(201,161,90,.15)}
+  .drawer .d-foot .heart{color:var(--accent);font-style:normal}
 </style>
 </head>
 <body>
+
+<button type="button" class="menu-btn" id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+<div class="drawer-dim" id="drawer-dim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head">
+    <div class="d-kicker">Our Date Archive</div>
+    <div class="d-title">우리의 데이트 ♥</div>
+  </div>
+  <nav>
+    <div class="d-label">데이트 코스</div>
+    <!-- 새 데이트 코스를 추가하려면 아래 d-item을 복사해서 href만 바꿔주세요 -->
+    <a class="d-item active" href="index.html">
+      <span class="d-emoji">🌿</span>고기리 데이트
+      <span class="d-date">7월 12일</span>
+    </a>
+    <span class="d-item soon">
+      <span class="d-emoji">✨</span>다음 데이트
+      <span class="d-date">준비 중</span>
+    </span>
+  </nav>
+  <div class="d-foot">어디든 너랑 가는 게 제일 좋아 <span class="heart">♥</span></div>
+</aside>
+
 <div class="wrap">
 
   <header class="hero">
@@ -358,6 +446,26 @@
       }
     });
   }
+
+  // 좌측 슬라이드 메뉴
+  var menuBtn = document.getElementById('menu-btn');
+  var drawer = document.getElementById('drawer');
+  var drawerDim = document.getElementById('drawer-dim');
+  function setMenu(open){
+    menuBtn.classList.toggle('open', open);
+    drawer.classList.toggle('show', open);
+    drawerDim.classList.toggle('show', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    drawer.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', function(){ setMenu(!drawer.classList.contains('show')); });
+  drawerDim.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+  drawer.querySelectorAll('a.d-item').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
 
   // 스크롤 등장 애니메이션
   var io = new IntersectionObserver(function(entries){
